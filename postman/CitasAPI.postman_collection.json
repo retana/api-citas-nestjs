@@ -1,0 +1,107 @@
+{
+  "info": {
+    "name": "Citas API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "citas-api-collection"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [{"key":"Content-Type","value":"application/json"}],
+            "url": {"raw": "http://localhost:3000/auth/register", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["auth","register"]},
+            "body": {"mode": "raw", "raw": "{\n  \"nombre\": \"Juan\",\n  \"username\": \"juan\",\n  \"password\": \"secret12\",\n  \"rol\": \"USER\"\n}"}
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{"key":"Content-Type","value":"application/json"}],
+            "url": {"raw": "http://localhost:3000/auth/login", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["auth","login"]},
+            "body": {"mode": "raw", "raw": "{\n  \"username\": \"juan\",\n  \"password\": \"secret12\"\n}"}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Usuarios",
+      "item": [
+        {
+          "name": "Listar usuarios (ADMIN)",
+          "request": {
+            "method": "GET",
+            "header": [{"key":"Authorization","value":"Bearer {{token}}"}],
+            "url": {"raw": "http://localhost:3000/users", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["users"]}
+          }
+        },
+        {
+          "name": "Obtener usuario por id",
+          "request": {
+            "method": "GET",
+            "header": [{"key":"Authorization","value":"Bearer {{token}}"}],
+            "url": {"raw": "http://localhost:3000/users/1", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["users","1"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Vehiculos",
+      "item": [
+        {
+          "name": "Crear vehiculo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key":"Authorization","value":"Bearer {{token}}"},
+              {"key":"Content-Type","value":"application/json"}
+            ],
+            "url": {"raw": "http://localhost:3000/vehiculos", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["vehiculos"]},
+            "body": {"mode":"raw","raw":"{\n  \"marca\": \"Toyota\",\n  \"modelo\": \"Yaris\",\n  \"placa\": \"ABC123\",\n  \"tipo\": \"Sedan\",\n  \"usuarioId\": 1\n}"}
+          }
+        },
+        {
+          "name": "Listar mis vehiculos",
+          "request": {
+            "method": "GET",
+            "header": [{"key":"Authorization","value":"Bearer {{token}}"}],
+            "url": {"raw": "http://localhost:3000/vehiculos", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["vehiculos"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Citas",
+      "item": [
+        {
+          "name": "Crear cita",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key":"Authorization","value":"Bearer {{token}}"},
+              {"key":"Content-Type","value":"application/json"}
+            ],
+            "url": {"raw": "http://localhost:3000/citas", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["citas"]},
+            "body": {"mode":"raw","raw":"{\n  \"fecha\": \"2025-01-01\",\n  \"hora\": \"10:00\",\n  \"comentario\": \"Revisión\",\n  \"motivo\": \"Mantenimiento\",\n  \"taller\": \"Taller A\",\n  \"estado\": \"NUEVA\",\n  \"vehiculoId\": 1\n}"}
+          }
+        },
+        {
+          "name": "Listar mis citas",
+          "request": {
+            "method": "GET",
+            "header": [{"key":"Authorization","value":"Bearer {{token}}"}],
+            "url": {"raw": "http://localhost:3000/citas", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["citas"]}
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    { "key": "token", "value": "" }
+  ]
+}
+
